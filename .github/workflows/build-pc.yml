@@ -23,10 +23,9 @@ jobs:
         shell: pwsh
         run: '& "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" setup.iss'
       - name: Publish release
-        shell: pwsh
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          gh release delete pc-v1.0 --cleanup-tag --yes
-          if ($LASTEXITCODE -ne 0) { Write-Host "pehle se koi release nahi thi - theek hai" }
-          gh release create pc-v1.0 ShahzaibAI-PC-Setup.exe --title "Shahzaib AI PC Assistant v1.0" --notes "Windows setup: install karein, Settings mein apni muft Gemini key lagayein (aistudio.google.com se milti hai), aur assistant chal pare ga. Koi Python/pip nahi chahiye."
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: pc-v1.0
+          name: Shahzaib AI PC Assistant v1.0
+          body: "Windows setup: install karein, Settings mein apni muft Gemini key lagayein (aistudio.google.com se milti hai), aur assistant chal pare ga. Koi Python/pip nahi chahiye."
+          files: ShahzaibAI-PC-Setup.exe
