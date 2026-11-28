@@ -1,0 +1,32 @@
+name: Build PC Setup
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install libraries
+        shell: cmd
+        run: python -m pip install --upgrade pip && python -m pip install pyinstaller google-genai edge-tts pygame SpeechRecognition pypdf pyaudio
+      - name: Build EXE (PyInstaller)
+        shell: cmd
+        run: pyinstaller --noconfirm --clean --name "ShahzaibAI-PC" --onedir --collect-all edge_tts --collect-all pygame --collect-all google.genai --hidden-import pypdf --hidden-import speech_recognition --hidden-import pyaudio shahzaib_ai_pc_public.py
+      - name: Build Setup (Inno Setup)
+        shell: pwsh
+        run: '& "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" setup.iss'
+      - name: Publish release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete pc-v1.0 --cleanup-tag --yes
+          if ($LASTEXITCODE -ne 0) { Write-Host "pehle se koi release nahi thi - theek hai" }
+          gh release create pc-v1.0 ShahzaibAI-PC-Setup.exe --title "Shahzaib AI PC Assistant v1.0" --notes "Windows setup: install karein, Settings mein apni muft Gemini key lagayein (aistudio.google.com se milti hai), aur assistant chal pare ga. Koi Python/pip nahi chahiye."
