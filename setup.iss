@@ -9,6 +9,7 @@ AppPublisher=Shahzaib AI
 AppPublisherURL=https://onlineseekhly-png.github.io/shahzaib-ai-site/
 DefaultDirName={autopf}\ShahzaibAI-PC
 DefaultGroupName=Shahzaib AI
+OutputDir=.
 OutputBaseFilename=ShahzaibAI-PC-Setup
 Compression=lzma2
 SolidCompression=yes
