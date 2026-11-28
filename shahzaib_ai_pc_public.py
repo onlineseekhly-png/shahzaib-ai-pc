@@ -7251,7 +7251,7 @@ header{display:flex;align-items:center;gap:14px;padding:16px 22px 10px;flex-wrap
 .tool b{color:var(--tx);font-weight:600;white-space:nowrap}
 .tool span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 .hero{margin:auto;text-align:center;padding:18px 12px;max-width:780px}
-.hero h2{font-size:33px;font-weight:700;margin-bottom:10px;line-height:1.9}.hlogo{font-family:Inter,system-ui,sans-serif;font-size:14px;font-weight:700;letter-spacing:4px;color:var(--mut);margin-bottom:16px}.hlogo span{background:linear-gradient(90deg,#6C63FF,#3BC9DB);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{color:var(--mut);margin-bottom:26px;font-size:15.5px;line-height:2.1}
+.hero h2{font-size:33px;font-weight:700;margin-bottom:10px;line-height:1.9}.hlogo{font-family:Inter,system-ui,sans-serif;font-size:14px;font-weight:700;letter-spacing:4px;color:var(--mut);margin-bottom:16px}.hlogo span{background:linear-gradient(90deg,#6C63FF,#3BC9DB);-webkit-background-clip:text;background-clip:text;color:transparent}.wave{display:flex;gap:3px;justify-content:center;align-items:center;height:44px;margin:2px auto 20px}.wave i{width:4px;border-radius:3px;background:linear-gradient(180deg,#3BC9DB,#6C63FF);animation:wv 1.15s ease-in-out infinite}@keyframes wv{0%,100%{height:10px;opacity:.55}50%{height:38px;opacity:1}}.wave i:nth-child(3n){animation-delay:.15s}.wave i:nth-child(4n){animation-delay:.3s}.wave i:nth-child(5n){animation-delay:.45s}.wave i:nth-child(7n){animation-delay:.6s}.wave i:nth-child(2n){animation-duration:1.35s}.hero p{color:var(--mut);margin-bottom:26px;font-size:15.5px;line-height:2.1}
 .chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:700px}
 .chip{padding:10px 18px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--tx);font-size:15px;cursor:pointer;transition:.15s;font-family:inherit}
 .chip:hover{background:rgba(124,140,255,.18);border-color:rgba(124,140,255,.5);transform:translateY(-1px);box-shadow:0 8px 20px rgba(108,99,255,.28)}
@@ -7303,6 +7303,7 @@ select{background:var(--card);color:var(--tx);border:1px solid var(--line);borde
 </header>
 <div id="banner"><span id="bantx" dir="auto"></span><button class="btn sm" id="banstop">بند کریں</button></div>
 <div id="chat"><div class="hero" id="hero"><div class="hlogo">SHAHZAIB <span>AI</span></div><h2 class="ur">السلام علیکم! میں آپ کی کیا مدد کروں؟</h2><p dir="auto" class="ur" style="font-size:16px">بول کر یا لکھ کر حکم دیں — پروگرام کھولنا، فائلیں اور Excel سنبھالنا، حاضری بھرنا، یاد دہانیاں، ای میل اور بہت کچھ۔ نیچے دیے بٹنوں سے ایک کلک میں شروع کریں:</p>
+<div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <div class="chips" id="chips"></div></div></div>
 <footer><div class="bar"><button id="att" title="فائل بھیجیں">📎</button><input type="file" id="fil" hidden><input id="inp" dir="auto" autocomplete="off" placeholder="یہاں لکھیں یا مائیک پر بولیں..."><button id="send" title="Send"><svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></button></div></footer>
 </div>
