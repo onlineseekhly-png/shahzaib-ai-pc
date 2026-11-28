@@ -6710,6 +6710,8 @@ def build_prompt():
 
 
 def make_chat(history=None):
+    if client is None:      # key abhi nahi lagi: chat baad mein (key lagte hi) bane gi
+        return None
     cfg = types.GenerateContentConfig(system_instruction=build_prompt(), tools=TOOLS,
                                       **({"automatic_function_calling": _AFC} if _AFC else {}))
     return client.chats.create(model=MODELS[model_index], config=cfg, history=history)
