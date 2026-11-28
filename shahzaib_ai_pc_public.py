@@ -54,7 +54,7 @@ if sys.platform.startswith("win"):
         pass
 
 # ======================= Settings =======================
-API_KEY = ""   # Public Edition: koi tayyar key nahi. Key lagane ke 3 tareeqe: (1) assistant ki Settings mein "API key" wala khana, (2) data folder (AI_Assistant) ki api_keys.txt, (3) environment GEMINI_API_KEY. Key muft: aistudio.google.com
+API_KEY = ""   # Public Edition: koi tayyar key nahi. Key lagane ke 3 tareeqe: (1) assistant ki Settings mein "API key" wala khana, (2) data folder (ShahzaibAI_PC) ki api_keys.txt, (3) environment GEMINI_API_KEY. Key muft: aistudio.google.com
 MODELS = ["gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-2.5-flash", "gemini-flash-latest", "gemini-flash-lite-latest"]
 
 STT_ENGINE = "google"   # "google" = free aur tez (default) | "gemini" = thori behtar pehchan lekin slow aur limit kharch karta hai
@@ -78,7 +78,7 @@ def _data_dir():
     for base in (os.environ.get("APPDATA"), os.environ.get("XDG_DATA_HOME"), str(Path.home())):
         if base:
             try:
-                d = Path(base) / "AI_Assistant"
+                d = Path(base) / "ShahzaibAI_PC"
                 d.mkdir(parents=True, exist_ok=True)
                 t = d / ".w"
                 t.write_text("x")
