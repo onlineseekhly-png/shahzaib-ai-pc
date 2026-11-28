@@ -7250,11 +7250,11 @@ header{display:flex;align-items:center;gap:14px;padding:16px 22px 10px;flex-wrap
 @keyframes blink{50%{opacity:.3}}
 .tool b{color:var(--tx);font-weight:600;white-space:nowrap}
 .tool span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
-.hero{margin:auto;text-align:center;padding:10px}
-.hero h2{font-size:26px;font-weight:600;margin-bottom:6px}.hero p{color:var(--mut);margin-bottom:22px;font-size:15px}
+.hero{margin:auto;text-align:center;padding:18px 12px;max-width:780px}
+.hero h2{font-size:33px;font-weight:700;margin-bottom:10px;line-height:1.9}.hlogo{font-family:Inter,system-ui,sans-serif;font-size:14px;font-weight:700;letter-spacing:4px;color:var(--mut);margin-bottom:16px}.hlogo span{background:linear-gradient(90deg,#6C63FF,#3BC9DB);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{color:var(--mut);margin-bottom:26px;font-size:15.5px;line-height:2.1}
 .chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:700px}
 .chip{padding:10px 18px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--tx);font-size:15px;cursor:pointer;transition:.15s;font-family:inherit}
-.chip:hover{background:rgba(124,140,255,.18);border-color:rgba(124,140,255,.5);transform:translateY(-1px)}
+.chip:hover{background:rgba(124,140,255,.18);border-color:rgba(124,140,255,.5);transform:translateY(-1px);box-shadow:0 8px 20px rgba(108,99,255,.28)}
 footer{padding:12px 22px 20px}
 .bar{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:6px 6px 6px 22px;backdrop-filter:blur(10px)}
 .bar:focus-within{border-color:rgba(124,140,255,.55);box-shadow:0 0 0 4px rgba(124,140,255,.12)}
@@ -7295,14 +7295,14 @@ select{background:var(--card);color:var(--tx);border:1px solid var(--line);borde
 <div id="app">
 <header>
  <div class="orb" id="orb" data-s="idle"><i></i><i></i><i></i><div class="core"><b></b><b></b><b></b><b></b><b></b></div></div>
- <div class="ttl"><h1>AI Assistant</h1><div id="status" dir="auto">مائیک بند ہے</div></div>
+ <div class="ttl"><h1>Shahzaib AI</h1><div id="status" dir="auto">مائیک بند ہے</div></div>
  <button class="badge" id="badge" data-o="none" title="مالک کی پہچان"><i></i><span id="badget" dir="auto">پہچان رجسٹر نہیں</span></button>
  <button class="btn" id="mic" title="Mic on/off"><svg viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg><span id="miclbl">مائیک آن</span></button>
  <button class="btn" id="stop" title="Awaaz roko"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></svg><span>آواز روکیں</span></button>
  <button class="btn" id="menu" title="Panel"><svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg><span>پینل</span></button>
 </header>
 <div id="banner"><span id="bantx" dir="auto"></span><button class="btn sm" id="banstop">بند کریں</button></div>
-<div id="chat"><div class="hero" id="hero"><h2 class="ur">میں آپ کی کیا مدد کروں؟</h2><p dir="auto" class="ur" style="font-size:16px">بول کر یا نیچے لکھ کر کچھ بھی کہیں</p>
+<div id="chat"><div class="hero" id="hero"><div class="hlogo">SHAHZAIB <span>AI</span></div><h2 class="ur">السلام علیکم! میں آپ کی کیا مدد کروں؟</h2><p dir="auto" class="ur" style="font-size:16px">بول کر یا لکھ کر حکم دیں — پروگرام کھولنا، فائلیں اور Excel سنبھالنا، حاضری بھرنا، یاد دہانیاں، ای میل اور بہت کچھ۔ نیچے دیے بٹنوں سے ایک کلک میں شروع کریں:</p>
 <div class="chips" id="chips"></div></div></div>
 <footer><div class="bar"><button id="att" title="فائل بھیجیں">📎</button><input type="file" id="fil" hidden><input id="inp" dir="auto" autocomplete="off" placeholder="یہاں لکھیں یا مائیک پر بولیں..."><button id="send" title="Send"><svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></button></div></footer>
 </div>
@@ -7316,13 +7316,13 @@ select{background:var(--card);color:var(--tx);border:1px solid var(--line);borde
 const TOKEN="__TOKEN__";
 const $=id=>document.getElementById(id);
 const STATUS={idle:"مائیک بند ہے",calibrating:"شور ناپ رہا ہوں...",listening:"سن رہا ہوں... بولیے",thinking:"سوچ رہا ہوں...",speaking:"بول رہا ہوں...",dictating:"لکھ رہا ہوں... بولتے جائیں"};
-const SUGG=["موسم کیسا ہے؟","صبح کی بریفنگ دو","اگلی نماز کب ہے؟","میرا چہرہ یاد کرو","کل میں نے کیا کام کیا؟","دس منٹ بعد یاد دلانا","میری ای میل دیکھو","ڈاؤن لوڈز ترتیب دو"];
+const SUGG=["یوٹیوب کھولو","موسم کیسا ہے؟","صبح کی بریفنگ دو","اگلی نماز کب ہے؟","میرا چہرہ یاد کرو","کل میں نے کیا کام کیا؟","دس منٹ بعد یاد دلانا","میری ای میل دیکھو","ڈاؤن لوڈز ترتیب دو"];
 const chat=$("chat");let last=0,cid=null,tab="mem",D=null;
 try{const th=localStorage.getItem("th");if(th)document.documentElement.dataset.theme=th}catch(e){}
 async function api(p,b){const r=await fetch(p,{method:b?"POST":"GET",headers:{"X-Token":TOKEN,"Content-Type":"application/json"},body:b?JSON.stringify(b):undefined});if(!r.ok)throw new Error(r.status);return r.json()}
 const isUr=t=>/[؀-ۿ]/.test(t);
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
-function add(e){const near=chat.scrollHeight-chat.scrollTop-chat.clientHeight<160;$("hero")&&$("hero").remove();chat.appendChild(e);if(near)chat.scrollTop=chat.scrollHeight}
+function add(e){const near=chat.scrollHeight-chat.scrollTop-chat.clientHeight<160;if(e.className&&e.className.indexOf("msg user")>=0){$("hero")&&$("hero").remove()}chat.appendChild(e);if(near)chat.scrollTop=chat.scrollHeight}
 function msg(role,text){const d=el("div","msg "+role+(isUr(text)?" ur":""),text);d.dir="auto";add(d)}
 function tool(e){const d=el("div","tool");d.id="t"+e.tid;d.innerHTML='<i class="dot"></i><b></b><span></span>';d.children[1].textContent=e.name;d.children[2].textContent=e.args;d.children[2].dir="auto";add(d)}
 function toolDone(e){const d=$("t"+e.tid);if(!d)return;d.classList.add(e.ok?"ok":"fail");d.title=e.result;d.children[2].textContent=e.result}
@@ -7928,7 +7928,7 @@ class MobileHandler(BaseHTTPRequestHandler):
         if u.path == "/":
             return self._send(200, MOBILE_PAGE, "text/html; charset=utf-8")
         if u.path == "/manifest.webmanifest":
-            return self._send(200, json.dumps({"name": "AI Assistant", "short_name": "Assistant", "start_url": "/", "display": "standalone",
+            return self._send(200, json.dumps({"name": "Shahzaib AI", "short_name": "Shahzaib AI", "start_url": "/", "display": "standalone",
                                                "background_color": "#070b16", "theme_color": "#070b16", "dir": "rtl", "lang": "ur",
                                                "icons": [{"src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}]}), "application/manifest+json")
         if u.path == "/icon.svg":
@@ -8060,7 +8060,7 @@ def mobile_loop():
                 threading.Thread(target=srv.serve_forever, daemon=True).start()
                 _MOB["srv"], _MOB["mode"] = srv, bind
                 info = mobile_info()
-                push("system", text="📱 موبائل کے لیے تیار:\n" + "\n".join(f"{u['kind']}: {u['url']}" for u in info["urls"]))
+                push("system", text="📱 موبائل سے جوڑنے کے پتے پینل ← ترتیبات میں موجود ہیں")
                 push("settings")
                 last_err = ""
         except Exception as e:
@@ -8177,7 +8177,7 @@ def launch_window(url):
     global LAST_POLL
     try:
         import webview
-        webview.create_window("AI Assistant", url, width=1100, height=820, min_size=(760, 560),
+        webview.create_window("Shahzaib AI — PC Assistant", url, width=1100, height=820, min_size=(760, 560),
                               background_color="#070b16")
         webview.start(gui="edgechromium") if sys.platform.startswith("win") else webview.start()
         return
